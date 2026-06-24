@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经典赛车</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- 开始画面 -->
+    <div class="screen start-screen active" id="startScreen">
+      <div class="start-content">
+        <div class="game-title">
+          <span class="title-char c1">经</span>
+          <span class="title-char c2">典</span>
+          <span class="title-char c3">赛</span>
+          <span class="title-char c4">车</span>
+        </div>
+        <div class="car-icon">🏎️</div>
+        <div class="subtitle">RACING</div>
+        <button class="btn-start" id="btnStart">
+          开始游戏
+          <span class="key-hint">← → 移动 | J 射击 | 空格 加速</span>
+        </button>
+        <div class="high-score-display">
+          最高分：<span id="startHighScore">0</span>
+        </div>
+        <button class="btn-about" id="btnAbout">关于我们</button>
+      </div>
+    </div>
+
+    <!-- 游戏画面 -->
+    <div class="screen game-screen" id="gameScreen">
+      <div class="hud">
+        <div class="hud-item">分数：<span id="score">0</span></div>
+        <div class="hud-item">最高分：<span id="highScore">0</span></div>
+        <div class="hud-item">速度：<span id="speed">1</span></div>
+      </div>
+      <div class="hud-abilities">
+        <div class="ability-row">
+          <span class="ability-icon">🔫</span>
+          <span class="ability-label">弹药</span>
+          <span class="ability-val" id="ammo">5</span>
+          <div class="ability-bar-bg">
+            <div class="ability-bar-fill ammo-fill" id="ammoBar" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="ability-row">
+          <span class="ability-icon">⚡</span>
+          <span class="ability-label">能量</span>
+          <span class="ability-val" id="boost">100</span>
+          <div class="ability-bar-bg">
+            <div class="ability-bar-fill boost-fill" id="boostBar" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="boost-overlay" id="boostOverlay">
+        <span class="boost-text">NITRO!</span>
+      </div>
+      <canvas id="gameCanvas" width="320" height="480"></canvas>
+      <div class="mobile-controls" id="mobileControls">
+        <button class="ctrl-btn ctrl-left" id="btnLeft">◀</button>
+        <button class="ctrl-btn ctrl-shoot" id="btnShoot">🔫</button>
+        <button class="ctrl-btn ctrl-boost" id="btnBoost">⚡</button>
+        <button class="ctrl-btn ctrl-right" id="btnRight">▶</button>
+      </div>
+    </div>
+
+    <!-- 结束画面 -->
+    <div class="screen over-screen" id="overScreen">
+      <div class="over-content">
+        <div class="over-title">GAME OVER</div>
+        <div class="final-score-label">本局得分</div>
+        <div class="final-score" id="finalScore">0</div>
+        <div class="new-record" id="newRecord" style="display:none;">🎉 新纪录！</div>
+        <button class="btn-start" id="btnRestart">再来一局</button>
+        <button class="btn-start btn-secondary" id="btnHome">返回首页</button>
+      </div>
+    </div>
+
+    <!-- 关于我们画面 -->
+    <div class="screen about-screen" id="aboutScreen">
+      <div class="about-content">
+        <div class="about-header">
+          <div class="about-icon">🏎️</div>
+          <div class="about-title">关于我们</div>
+          <div class="about-subtitle">ABOUT US</div>
+        </div>
+
+        <div class="about-section">
+          <div class="about-label">产品信息</div>
+          <div class="about-card">
+            <div class="about-row">
+              <span class="about-key">产品名称</span>
+              <span class="about-val">经典赛车 Classic Racing</span>
+            </div>
+            <div class="about-row">
+              <span class="about-key">版本号</span>
+              <span class="about-val version-tag">v1.0</span>
+            </div>
+            <div class="about-row">
+              <span class="about-key">类型</span>
+              <span class="about-val">休闲竞速 · 浏览器扩展</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <div class="about-label">开发者</div>
+          <div class="about-card">
+            <div class="about-row">
+              <span class="about-key">作者</span>
+              <span class="about-val author-name">Donzell</span>
+            </div>
+            <div class="about-row">
+              <span class="about-key">微信</span>
+              <span class="about-val wechat-info">donzell888</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <div class="about-label">技术栈</div>
+          <div class="about-tech-tags">
+            <span class="tech-tag">HTML5 Canvas</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Manifest V3</span>
+          </div>
+        </div>
+
+        <div class="about-footer">
+          <p class="copyright">© 2026 Donzell. All Rights Reserved.</p>
+          <p class="footer-note">感谢您的支持与使用 ❤️</p>
+        </div>
+
+        <button class="btn-back" id="btnBackFromAbout">← 返回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
